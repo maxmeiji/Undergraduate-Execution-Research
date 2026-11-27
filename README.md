@@ -2,6 +2,8 @@
 
 **Internal undergraduate research project**
 
+[Original lab project page →](https://nycufinancelab.github.io/LabWebsite/Students/IMF112%E7%BE%85%E6%98%8E%E5%BF%97/)
+
 This overview explains how a large parent order can be divided into smaller trades while accounting for market impact, inventory exposure, available liquidity, and a completion deadline. It presents the mathematical ideas and decision logic used to study the execution problem.
 
 ## Core concepts
