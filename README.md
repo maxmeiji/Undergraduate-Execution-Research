@@ -18,7 +18,9 @@ This overview explains how a large parent order can be divided into smaller trad
 
 The schedule minimizes expected execution cost plus a variance penalty:
 
-$$\min_x\;\mathbb{E}[C(x)]+\lambda\operatorname{Var}[C(x)].$$
+$$
+\min_x\;\mathbb{E}[C(x)]+\lambda\mathrm{Var}[C(x)].
+$$
 
 The parameter $\lambda$ expresses a risk preference. Under the basic constant-impact, no-drift assumptions, zero risk aversion gives equal trading across equal intervals. Positive risk aversion generally shifts execution earlier to reduce inventory exposure. The efficient frontier makes that trade-off explicit.
 
@@ -26,7 +28,9 @@ The parameter $\lambda$ expresses a risk preference. Under the basic constant-im
 
 The market's volume-weighted average price is:
 
-$$\operatorname{VWAP}=\frac{\sum_i p_iq_i}{\sum_iq_i}.$$
+$$
+\mathrm{VWAP}=\frac{\sum_i p_iq_i}{\sum_iq_i}.
+$$
 
 An execution schedule uses estimated volume weights $w_k$ to allocate the parent order $Q$: $n_k=Qw_k$. Busier periods receive larger allocations. Spread, depth, and volatility still matter when deciding how aggressively to execute those allocations.
 
@@ -34,7 +38,9 @@ An execution schedule uses estimated volume weights $w_k$ to allocate the parent
 
 Dynamic programming evaluates each candidate trade using its immediate cost and the expected best cost of finishing afterward:
 
-$$V_t(s_t)=\min_{a_t}\mathbb{E}\left[c_t(s_t,a_t)+V_{t+1}(s_{t+1})\mid s_t,a_t\right].$$
+$$
+V_t(s_t)=\min_{a_t}\mathbb{E}\left[c_t(s_t,a_t)+V_{t+1}(s_{t+1})\mid s_t,a_t\right].
+$$
 
 The state includes remaining inventory and relevant market information. The deadline forces completion; each earlier decision accounts for how much inventory it leaves for subsequent periods.
 
@@ -42,7 +48,9 @@ The state includes remaining inventory and relevant market information. The dead
 
 A purchase consumes ask-side liquidity. **Depletion** describes its lingering effect on the book; **resilience** describes how that effect recovers. Remaining depletion is distinct from the shares still needed to complete the order.
 
-$$E_t=X_t-\int_0^t h(E_s)\,ds.$$
+$$
+E_t=X_t-\int_0^t h(E_s)\,ds.
+$$
 
 - $X_t$: cumulative shares purchased.
 - $E_t$: remaining depletion, measured in share-equivalents.
@@ -50,7 +58,9 @@ $$E_t=X_t-\int_0^t h(E_s)\,ds.$$
 
 Book shape converts depletion into price displacement, $D(E)$. The impact cost of a new purchase of $q$ shares is the area along the portion of the book it consumes:
 
-$$\operatorname{ImpactCost}(E,q)=\int_E^{E+q}D(u)\,du.$$
+$$
+\mathrm{ImpactCost}(E,q)=\int_E^{E+q}D(u)\,du.
+$$
 
 [![Explore depletion, book shape, and resilience](order-book-preview.svg)](https://maxmeiji.github.io/Undergraduate-Execution-Research/book-resilience.html)
 
@@ -76,13 +86,17 @@ The execution problem can be expressed as a finite-horizon interaction between a
 
 The reward should encourage completing the required order at favorable execution prices, while accounting for the consequences of trading aggressively or waiting. The following is a **conceptual specification**, rather than a claim about a particular historical implementation:
 
-$$r_{t+1}=-c_t-\beta\left(\frac{I_{t+1}}{Q}\right)^2\frac{\Delta t}{T}-\kappa\mathbf{1}_{t+1=\mathrm{terminal}}\left(\frac{I_{t+1}}{Q}\right)^2.$$
+$$
+r_{t+1}=-c_t-\beta\left(\frac{I_{t+1}}{Q}\right)^2\frac{\Delta t}{T}-\kappa\mathbf{1}_{t+1=\mathrm{terminal}}\left(\frac{I_{t+1}}{Q}\right)^2.
+$$
 
 Here $I_{t+1}$ is the inventory still to execute, $Q$ is the original quantity, and $T$ is the execution horizon. The nonnegative weights $\beta$ and $\kappa$ control the inventory-exposure and terminal-inventory penalties.
 
 For a fixed arrival-price benchmark $p_0$, a consistent incremental execution-cost term is:
 
-$$c_t=\frac{d\,q_t(p_t-p_0)+f_t}{Qp_0},\qquad d=+1\text{ for buys},\quad d=-1\text{ for sells}.$$
+$$
+c_t=\frac{d\,q_t(p_t-p_0)+f_t}{Qp_0},\qquad d=+1\text{ for buys},\quad d=-1\text{ for sells}.
+$$
 
 - **Execution cost:** worse fills and fees reduce reward. Spread and market impact are reflected in the fill price; they should not be charged a second time without a separate cost definition.
 - **Inventory exposure:** the optional inventory penalty discourages leaving too much unfinished for too long.
