@@ -19,7 +19,7 @@ This overview explains how a large parent order can be divided into smaller trad
 The schedule minimizes expected execution cost plus a variance penalty:
 
 $$
-\min_x\;\mathbb{E}[C(x)]+\lambda\mathrm{Var}[C(x)].
+\min_x \mathbb{E}[C(x)]+\lambda\mathrm{Var}[C(x)].
 $$
 
 The parameter $\lambda$ expresses a risk preference. Under the basic constant-impact, no-drift assumptions, zero risk aversion gives equal trading across equal intervals. Positive risk aversion generally shifts execution earlier to reduce inventory exposure. The efficient frontier makes that trade-off explicit.
@@ -49,7 +49,7 @@ The state includes remaining inventory and relevant market information. The dead
 A purchase consumes ask-side liquidity. **Depletion** describes its lingering effect on the book; **resilience** describes how that effect recovers. Remaining depletion is distinct from the shares still needed to complete the order.
 
 $$
-E_t=X_t-\int_0^t h(E_s)\,ds.
+E_t=X_t-\int_0^t h(E_s) ds.
 $$
 
 - $X_t$: cumulative shares purchased.
@@ -59,7 +59,7 @@ $$
 Book shape converts depletion into price displacement, $D(E)$. The impact cost of a new purchase of $q$ shares is the area along the portion of the book it consumes:
 
 $$
-\mathrm{ImpactCost}(E,q)=\int_E^{E+q}D(u)\,du.
+\mathrm{ImpactCost}(E,q)=\int_E^{E+q}D(u) du.
 $$
 
 [![Explore depletion, book shape, and resilience](order-book-preview.svg)](https://maxmeiji.github.io/Undergraduate-Execution-Research/book-resilience.html)
@@ -95,7 +95,7 @@ Here $I_{t+1}$ is the inventory still to execute, $Q$ is the original quantity, 
 For a fixed arrival-price benchmark $p_0$, a consistent incremental execution-cost term is:
 
 $$
-c_t=\frac{d\,q_t(p_t-p_0)+f_t}{Qp_0},\qquad d=+1\text{ for buys},\quad d=-1\text{ for sells}.
+c_t=\frac{d q_t(p_t-p_0)+f_t}{Qp_0},\qquad d=+1\text{ for buys},\quad d=-1\text{ for sells}.
 $$
 
 - **Execution cost:** worse fills and fees reduce reward. Spread and market impact are reflected in the fill price; they should not be charged a second time without a separate cost definition.
