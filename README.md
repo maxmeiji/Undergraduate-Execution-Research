@@ -62,6 +62,8 @@ $$
 \mathrm{ImpactCost}(E,q)=\int_E^{E+q}D(u) du.
 $$
 
+### [Click here → Open the interactive board](https://maxmeiji.github.io/Undergraduate-Execution-Research/book-resilience.html)
+
 [![Explore depletion, book shape, and resilience](order-book-preview.svg)](https://maxmeiji.github.io/Undergraduate-Execution-Research/book-resilience.html)
 
 **[Open the interactive order-book board](https://maxmeiji.github.io/Undergraduate-Execution-Research/book-resilience.html)** · [View the standalone HTML source](book-resilience.html)
