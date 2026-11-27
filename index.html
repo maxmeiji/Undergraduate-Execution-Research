@@ -1,48 +1,30 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="https://nycufinancelab.github.io/LabWebsite/Students/IMF112%E7%BE%85%E6%98%8E%E5%BF%97/">
-<title>羅明志 (Luo, Ming-Zhi)</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="An internal undergraduate research overview of optimal execution, market microstructure, resilient order books, and reinforcement learning decision logic.">
+<title>Optimal Execution and Market Microstructure</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#172033;--muted:#526176;--line:#dbe3ec;--link:#1d4ed8;--soft:#f1f5f9}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--fg:#e5e7eb;--muted:#b7c1d0;--line:#374151;--link:#93c5fd;--soft:#1f2937}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.7 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:56px 24px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;max-width:850px}h2{margin-top:2.8rem}h3{margin-top:1.8rem}p{max-width:850px}a{color:var(--link)}nav{display:flex;flex-wrap:wrap;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.eyebrow{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}.item{border-top:2px solid var(--line)}img{max-width:100%;height:auto}.formula{background:var(--soft);padding:16px;overflow-wrap:anywhere}iframe{display:block;width:100%;height:2100px;border:1px solid var(--line);border-radius:8px}li{margin:9px 0}.note{color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px}summary{cursor:pointer}button,a:focus-visible,summary:focus-visible{outline-offset:4px}@media(max-width:600px){main{padding:30px 16px}iframe{height:2800px}}
+</style>
 </head>
-<body>
-<img src="pic.jpg" width=300 align=left>
-<h1>
-<a><strong>羅明志 (Luo, Ming-Zhi)</strong></a></h1>
-<br>
-<br>
-<br>
-
-<br clear=all>
-
-<hr>
-<a name="higher_education"></a>
-<h2>Higher Education</h2>
-<ul>
-<li><strong>Bachelor ,
-<a href="https://imf.nycu.edu.tw/">
-Department of Information Management and Finance</a>, <a href="https://www.nycu.edu.tw">National Yang Ming Chiao Tung University</a>
-<ul>
-<li>
-<strong>Adviser: 
-Prof. <a href="https://nycufinancelab.github.io/LabWebsite/"> Tian-Shyr, Dai</a></strong>
-</ul>
-</ul>
-<hr>
-<h2>Talks and Presentations</h2>
-<ul>
-
-	<li><a href="A reinforcement learning extension to the Almgren-Chriss framework for optimal trade execution.pdf">A reinforcement learning extension to the Almgren-Chriss framework for optimal trade execution</a></li>
-	<li><a href="Optimal control of execution costs.pdf">Optimal control of execution costs</a></li>
-	<li><a href="OPTIMAL EXECUTION IN A GENERAL ONE-SIDED LIMIT-ORDER BOOK.pdf">OPTIMAL EXECUTION IN A GENERAL ONE-SIDED LIMIT-ORDER BOOK</a></li>
-	<li><a href="Optimal Execution of Portfolio Transactions.pdf">Optimal Execution of Portfolio Transactions</a></li>
-	<li><a href="Reinforcement Learning for Optimized Trade Execution.pdf">Reinforcement Learning for Optimized Trade Execution</a></li>
-	<li><a href="0913.pptx">An End-to-End Optimal Trade Execution Framework based on Proximal Policy Optimization</a></li>
-
-</ul>
-
-
-</body>
-</html>
-
-
+<body><main>
+<p class="eyebrow">Internal undergraduate research project</p>
+<h1>Optimal Execution and Market Microstructure</h1>
+<p>How should a large parent order be divided into smaller trades when execution changes prices, inventory remains exposed, liquidity recovers, and a deadline requires completion?</p>
+<nav aria-label="Project sections"><a href="#models">Mathematical frameworks</a><a href="#order-book">Order-book board</a><a href="#rl">Reinforcement learning</a><a href="README.md">Read the overview</a></nav>
+<section id="models"><h2>Mathematical frameworks</h2><div class="grid">
+<article class="item"><h3>TWAP and VWAP</h3><p>TWAP distributes an order evenly over time. VWAP allocates shares according to the expected intraday volume profile. Actual execution still depends on spread, depth, and volatility.</p></article>
+<article class="item"><h3>Almgren–Chriss</h3><p>Choose a schedule that minimizes expected execution cost plus a variance penalty. Risk aversion expresses the preference between market impact and inventory exposure.</p><p class="formula">Objective: E[C] + λ Var(C)</p></article>
+<article class="item"><h3>Bertsimas–Lo</h3><p>Dynamic programming selects each trade by considering its immediate cost and the expected best cost of completing the remaining order.</p><p class="formula">Best remaining cost = min E[current cost + best future cost]</p></article>
+<article class="item"><h3>Resilient order book</h3><p>Trading consumes liquidity; resilience lets depletion recover. Book shape converts depletion into marginal price displacement and execution cost.</p><p class="formula">Remaining depletion = cumulative purchases − cumulative recovery</p></article>
+</div></section>
+<section id="order-book"><h2>Explore depletion and resilience</h2><p>Change book shape, recovery rate, waiting time, and trading stage. Follow the formulas from liquidity depletion to price displacement and the impact cost of a new purchase.</p><p class="note">Synthetic teaching inputs only. The board illustrates a fixed purchase plan under an unchanged unaffected price.</p><p><a href="book-resilience.html">Open the board in its own page</a></p><iframe src="book-resilience.html" title="Interactive resilient order-book board" loading="lazy"></iframe></section>
+<section id="rl"><h2>Reinforcement learning: agent and environment</h2><p>The execution problem can be represented by a standard agent–environment loop. The agent observes a state, chooses a feasible child-order action, and receives the next state and reward after interacting with the market model.</p><img src="rl-execution-loop.svg" alt="Standard reinforcement learning loop showing execution state, action, environment, and reward-design logic">
+<h3>State, action, and policy</h3><p>The state includes remaining inventory, time to deadline, prices, spread, volume, and available depth. The policy maps that state to a child-order size and execution aggressiveness. Feasibility constraints prevent trading beyond the remaining order or assuming unavailable fills.</p>
+<h3>Conceptual reward design</h3><p class="formula">Reward = − execution cost − inventory exposure penalty − terminal inventory penalty</p><ul><li><strong>Execution cost:</strong> compare fills with a fixed arrival-price benchmark, using consistent buy/sell signs and including fees. Spread and impact already reflected in fills should not be double-counted.</li><li><strong>Inventory exposure:</strong> an optional penalty discourages carrying too much unfinished inventory for too long.</li><li><strong>Completion:</strong> define a terminal execution rule and penalize remaining inventory at the deadline.</li><li><strong>Underlying logic:</strong> consider the whole execution horizon. A cheap immediate action can leave an expensive final trade.</li></ul><p class="note">This is a conceptual reward specification. The overview describes decision logic without presenting a particular learning algorithm or implementation outcome.</p></section>
+<footer><p>Focus: mathematical modeling, dynamic decisions, market microstructure, and aligned reward design.</p></footer>
+</main></body></html>
